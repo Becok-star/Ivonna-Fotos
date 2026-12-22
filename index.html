@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Ivonna und Joshua 2027</title>
+  </head>
+  <body>
+    <header>
+      <h1>Ivonna und Joshua 2027</h1>
+      <nav aria-label="Hauptnavigation">
+        <button id="show-photos-btn" type="button" aria-controls="fotos-view" aria-current="page">Fotos</button>
+        <button id="show-bets-btn" type="button" aria-controls="wetten-view">Wetten</button>
+        <button id="show-hatepage-btn" type="button" aria-controls="hatepage-view">Hatepage</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="fotos-view" aria-labelledby="photos-heading">
+        <h2 id="photos-heading">Fotoalbum</h2>
+        <form id="photo-form">
+          <label for="photo-input">+ Foto auswählen</label>
+          <input type="file" id="photo-input" accept="image/*">
+          <label for="photo-caption">Bildunterschrift</label>
+          <input type="text" id="photo-caption" placeholder="Kurze Bildunterschrift (optional)">
+          <button id="upload-btn" type="button">Hochladen</button>
+        </form>
+        <p id="upload-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="wetten-view" aria-labelledby="bets-heading" hidden>
+        <h2 id="bets-heading">Wetten</h2>
+
+        <section aria-labelledby="scoreboard-heading">
+          <h3 id="scoreboard-heading">Punktestand</h3>
+          <p>Joshua gewonnen: <span id="joshua-wins">0</span></p>
+          <p>Ivonna gewonnen: <span id="ivonna-wins">0</span></p>
+          <p>Offene Wetten: <span id="open-bets-count">0</span></p>
+          <h4>Offene Einsätze</h4>
+          <ul id="open-stakes"></ul>
+        </section>
+
+        <form id="bet-form">
+          <label for="bet-title">Wette</label>
+          <input type="text" id="bet-title" name="title" required>
+
+          <label for="bet-stake">Einsatz</label>
+          <input type="text" id="bet-stake" name="stake" required>
+
+          <label for="bet-winner">Gewinner</label>
+          <select id="bet-winner" name="winner" required>
+            <option value="open">Offen</option>
+            <option value="Joshua">Joshua</option>
+            <option value="Ivonna">Ivonna</option>
+          </select>
+
+          <button type="submit">Wette eintragen</button>
+        </form>
+        <p id="bets-status" role="status" aria-live="polite"></p>
+        <div id="bets-list" aria-live="polite"></div>
+      </section>
+
+      <section id="hatepage-view" aria-labelledby="hatepage-heading" hidden>
+        <h2 id="hatepage-heading">Hatepage</h2>
+        <button id="gregor-button" type="button">Gregor redet wieder Blödsinn</button>
+        <p>Counter: <span id="gregor-counter" aria-live="polite">0</span></p>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
